@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
+import clsx from "clsx";
 
 import Container from "./Container";
 import { navigation } from "@/data/navigation";
@@ -11,67 +12,68 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="fixed top-0 left-0 z-50 w-full border-b border-white/10 bg-black/80 backdrop-blur-md">
+    <header className="fixed left-0 top-0 z-50 w-full border-b-2 border-brand-blue bg-brand-black/85 backdrop-blur-md">
       <Container>
         <div className="flex h-20 items-center justify-between">
-
-          {/* Logo */}
-
           <Link
             href="/"
-            className="text-xl font-bold tracking-wide text-white"
+            className="font-display text-2xl font-bold uppercase tracking-wide text-white"
           >
-            KUNTUR
-            <span className="ml-2 text-yellow-400">
-              MUAYTHAI
-            </span>
+            Kuntur
+            <span className="ml-2 text-brand-yellow">Muaythai</span>
           </Link>
 
-          {/* Desktop */}
-
-          <nav className="hidden gap-8 md:flex">
+          <nav aria-label="Principal" className="hidden gap-8 md:flex">
             {navigation.map((item) => (
               <a
                 key={item.name}
                 href={item.href}
-                className="text-sm font-medium text-gray-300 transition hover:text-yellow-400"
+                className="text-base font-medium text-gray-300 transition-colors duration-150 hover:text-brand-yellow"
               >
                 {item.name}
               </a>
             ))}
           </nav>
 
-          {/* Mobile */}
-
           <button
-            onClick={() => setOpen(!open)}
-            className="text-white md:hidden"
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? "Cerrar menú" : "Abrir menú"}
+            className="-mr-2 p-2 text-white md:hidden"
           >
             {open ? <X size={28} /> : <Menu size={28} />}
           </button>
         </div>
-
-        {open && (
-          <nav className="border-t border-white/10 py-5 md:hidden">
-
-            <div className="flex flex-col gap-5">
-
-              {navigation.map((item) => (
-                <a
-                  key={item.name}
-                  href={item.href}
-                  onClick={() => setOpen(false)}
-                  className="text-gray-300 hover:text-yellow-400"
-                >
-                  {item.name}
-                </a>
-              ))}
-
-            </div>
-
-          </nav>
-        )}
       </Container>
+
+      {/* Menú móvil: panel bajo el header, siempre montado para animar
+          entrada y salida. Cerrado = invisible (fuera del orden de tabulación). */}
+      <nav
+        id="mobile-menu"
+        aria-label="Principal"
+        className={clsx(
+          "absolute inset-x-0 top-full border-b border-white/10 bg-brand-black/95 backdrop-blur-md md:hidden",
+          "transition-[opacity,transform,visibility] duration-200 ease-out",
+          open
+            ? "visible opacity-100"
+            : "invisible opacity-0 motion-safe:-translate-y-2"
+        )}
+      >
+        <Container className="flex flex-col gap-5 py-6">
+          {navigation.map((item) => (
+            <a
+              key={item.name}
+              href={item.href}
+              onClick={() => setOpen(false)}
+              className="text-lg text-gray-200 hover:text-brand-yellow"
+            >
+              {item.name}
+            </a>
+          ))}
+        </Container>
+      </nav>
     </header>
   );
 }

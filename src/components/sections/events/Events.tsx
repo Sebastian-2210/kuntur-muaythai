@@ -21,9 +21,9 @@ export default function Events() {
           {events.map((event) => (
             <article
               key={event.id}
-              className="rounded-3xl border border-white/10 bg-zinc-900 p-8 transition-all duration-300 hover:-translate-y-2 hover:border-yellow-400/40"
+              className="rounded-3xl border border-white/10 bg-zinc-900 p-8 transition-[transform,border-color] duration-200 ease-out hover:border-brand-yellow/40 motion-safe:hover:-translate-y-0.5"
             >
-              <div className="flex items-center gap-3 text-yellow-400">
+              <div className="flex items-center gap-3 text-brand-yellow">
                 <CalendarDays size={22} />
                 <span className="font-semibold">{event.date}</span>
               </div>

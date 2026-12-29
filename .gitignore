@@ -32,3 +32,6 @@ yarn-error.log*
 
 # typescript
 *.tsbuildinfo
+
+# Capturas del verificador de diseño taste-skill
+.taste-skill/

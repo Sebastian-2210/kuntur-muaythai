@@ -4,11 +4,12 @@
 
 @layer base {
   :root {
-    color-scheme: light;
+    color-scheme: dark;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   }
 
   * {
-    @apply border-brand-black/10;
+    @apply border-white/10;
   }
 
   html {
@@ -16,7 +17,14 @@
   }
 
   body {
-    @apply bg-brand-white text-brand-black antialiased;
+    @apply bg-brand-black text-brand-white antialiased;
+  }
+
+  /* Titulares en Oswald, la tipografía institucional de display. */
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
   }
 
   ::selection {
@@ -29,18 +37,34 @@
   }
 }
 
-/* El proyecto usa "animaciones mínimas" (Framer Motion); por eso es
-   especialmente importante respetar la preferencia de reduced motion. */
+/* Entrada escalonada del hero: solo en la primera carga, transform + opacity
+   (corren en el compositor aunque la página siga cargando). */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.hero-rise {
+  animation: rise 600ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 80ms);
+}
+
+/* Reduced motion: menos movimiento, no cero. Se conservan los fundidos de
+   opacidad y se eliminan desplazamientos y escalados. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  .hero-rise {
+    animation-name: fade;
   }
 }

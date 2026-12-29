@@ -30,7 +30,7 @@ export default function About() {
               alt="Liga de Muaythai"
               width={700}
               height={900}
-              className="h-full w-full object-cover transition duration-700 hover:scale-105"
+              className="h-full w-full object-cover"
             />
 
           </div>
@@ -58,7 +58,7 @@ export default function About() {
                   className="flex items-center gap-3"
                 >
 
-                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-yellow-400 font-bold text-black">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-yellow font-bold text-black">
 
                     ✓
 
@@ -86,7 +86,7 @@ export default function About() {
 
           <div className="rounded-3xl border border-white/10 bg-zinc-900 p-10">
 
-            <h3 className="text-2xl font-bold text-yellow-400">
+            <h3 className="text-2xl font-bold text-brand-yellow">
 
               Nuestra Misión
 
@@ -102,7 +102,7 @@ export default function About() {
 
           <div className="rounded-3xl border border-white/10 bg-zinc-900 p-10">
 
-            <h3 className="text-2xl font-bold text-yellow-400">
+            <h3 className="text-2xl font-bold text-brand-yellow">
 
               Nuestra Visión
 
@@ -134,7 +134,7 @@ export default function About() {
 
               <span
                 key={value}
-                className="rounded-full border border-yellow-400/20 bg-yellow-400/10 px-6 py-3 font-semibold text-yellow-400"
+                className="rounded-full border border-brand-yellow/20 bg-brand-yellow/10 px-6 py-3 font-semibold text-brand-yellow"
               >
                 {value}
               </span>

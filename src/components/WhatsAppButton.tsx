@@ -25,10 +25,11 @@ export default function WhatsAppButton() {
         bg-green-500
         text-white
         shadow-2xl
-        transition-all
-        duration-300
-        hover:scale-110
+        transition-[transform,background-color]
+        duration-150
+        ease-out
         hover:bg-green-600
+        motion-safe:active:scale-[0.97]
       "
     >
       <MessageCircle size={30} />

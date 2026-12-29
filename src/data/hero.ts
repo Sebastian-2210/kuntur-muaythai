@@ -1,36 +1,25 @@
 export const heroData = {
-  badge: "Liga Oficial de Muaythai de Cundinamarca",
-
   title: "Kuntur Muaythai",
 
-  subtitle:
-    "Disciplina. Honor. Fuerza Departamental.",
+  subtitle: "Liga Oficial de Muaythai de Cundinamarca",
 
   description:
-    "Bienvenidos al hogar oficial del Muaythai en Cundinamarca. Formamos guerreros con disciplina, técnica y espíritu de superación, representando con orgullo a nuestro departamento en escenarios deportivos nacionales e internacionales.",
+    "Disciplina, honor y fuerza departamental. Formamos deportistas con técnica y espíritu de superación, y representamos a Cundinamarca en competencias nacionales e internacionales.",
+
+  facts: "3 clubes afiliados · Reconocimiento oficial desde 2024",
+
+  image: {
+    src: "/images/gallery/gallery-2.jpg",
+    alt: "Deportistas de la Liga de Muaythai de Cundinamarca celebrando en una competencia",
+  },
 
   primaryButton: {
-    text: "Conoce Nuestros Clubes",
-    href: "#nosotros",
+    text: "Conoce nuestros clubes",
+    href: "#clubes",
   },
 
   secondaryButton: {
-    text: "Ver Documentación",
+    text: "Ver documentación",
     href: "#documentacion",
   },
-
-  stats: [
-    {
-      value: "3",
-      label: "Clubes Afiliados",
-    },
-    {
-      value: "2024",
-      label: "Reconocimiento Oficial",
-    },
-    {
-      value: "100%",
-      label: "Compromiso Deportivo",
-    },
-  ],
 };

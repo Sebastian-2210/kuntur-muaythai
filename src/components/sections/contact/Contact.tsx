@@ -1,6 +1,6 @@
 import Container from "@/components/Container";
 import SectionTitle from "@/components/SectionTitle";
-import CTAButton from "@/components/CTAButton";
+import ContactForm from "./ContactForm";
 import { contactData } from "@/data/contact";
 
 export default function Contact() {
@@ -29,7 +29,7 @@ export default function Contact() {
             <div className="mt-8 space-y-6">
 
               <div>
-                <p className="text-sm uppercase tracking-widest text-yellow-400">
+                <p className="text-sm uppercase tracking-widest text-brand-yellow">
                   Correo
                 </p>
 
@@ -39,7 +39,7 @@ export default function Contact() {
               </div>
 
               <div>
-                <p className="text-sm uppercase tracking-widest text-yellow-400">
+                <p className="text-sm uppercase tracking-widest text-brand-yellow">
                   Teléfono
                 </p>
 
@@ -49,7 +49,7 @@ export default function Contact() {
               </div>
 
               <div>
-                <p className="text-sm uppercase tracking-widest text-yellow-400">
+                <p className="text-sm uppercase tracking-widest text-brand-yellow">
                   Dirección
                 </p>
 
@@ -59,7 +59,7 @@ export default function Contact() {
               </div>
 
               <div>
-                <p className="text-sm uppercase tracking-widest text-yellow-400">
+                <p className="text-sm uppercase tracking-widest text-brand-yellow">
                   Horario
                 </p>
 
@@ -72,39 +72,7 @@ export default function Contact() {
 
           </div>
 
-          {/* Formulario */}
-
-          <form className="space-y-5">
-
-            <input
-              type="text"
-              placeholder="Nombre completo"
-              className="w-full rounded-xl border border-white/10 bg-zinc-900 px-5 py-4 text-white outline-none focus:border-yellow-400"
-            />
-
-            <input
-              type="email"
-              placeholder="Correo electrónico"
-              className="w-full rounded-xl border border-white/10 bg-zinc-900 px-5 py-4 text-white outline-none focus:border-yellow-400"
-            />
-
-            <input
-              type="text"
-              placeholder="Asunto"
-              className="w-full rounded-xl border border-white/10 bg-zinc-900 px-5 py-4 text-white outline-none focus:border-yellow-400"
-            />
-
-            <textarea
-              rows={6}
-              placeholder="Escribe tu mensaje..."
-              className="w-full rounded-xl border border-white/10 bg-zinc-900 px-5 py-4 text-white outline-none focus:border-yellow-400"
-            />
-
-            <CTAButton href="#">
-              Enviar mensaje
-            </CTAButton>
-
-          </form>
+          <ContactForm />
 
         </div>
 

@@ -21,11 +21,11 @@ export default function SectionTitle({
         className
       )}
     >
-      <span className="mb-3 inline-block rounded-full bg-yellow-400/10 px-4 py-1 text-sm font-semibold uppercase tracking-widest text-yellow-500">
+      <span className="mb-3 inline-block rounded-full bg-brand-yellow/10 px-4 py-1 text-sm font-semibold uppercase tracking-widest text-brand-yellow">
         Kuntur Muaythai
       </span>
 
-      <h2 className="text-3xl font-extrabold tracking-tight text-white md:text-4xl">
+      <h2 className="text-3xl font-bold tracking-tight text-white md:text-4xl">
         {title}
       </h2>
 

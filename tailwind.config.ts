@@ -19,6 +19,11 @@ import type { Config } from "tailwindcss";
  */
 const config: Config = {
   content: ["./src/**/*.{js,ts,jsx,tsx,mdx}"],
+  // `hover:` solo aplica con mouse/trackpad: en táctil el tap no deja
+  // estados hover "pegados".
+  future: {
+    hoverOnlyWhenSupported: true,
+  },
   theme: {
     container: {
       center: true,
@@ -63,6 +68,11 @@ const config: Config = {
         lg: "0.75rem",
         xl: "1rem",
       },
+      // Curva ease-out fuerte para UI (Emil Kowalski). Las ease-out nativas
+      // de CSS son demasiado suaves para interacciones.
+      transitionTimingFunction: {
+        out: "cubic-bezier(0.23, 1, 0.32, 1)",
+      },
       keyframes: {
         fadeIn: {
           "0%": { opacity: "0" },
@@ -70,10 +80,7 @@ const config: Config = {
         },
       },
       animation: {
-        // Animación base disponible a nivel utilitario. Las animaciones de
-        // scroll/entrada reales se centralizan en src/lib/animations
-        // (Framer Motion) cuando se construyan las secciones.
-        "fade-in": "fadeIn 0.4s ease-out",
+        "fade-in": "fadeIn 0.4s cubic-bezier(0.23, 1, 0.32, 1)",
       },
     },
   },

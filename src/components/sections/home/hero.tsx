@@ -1,76 +1,75 @@
+import Image from "next/image";
+import type { CSSProperties } from "react";
+
 import Container from "@/components/Container";
 import CTAButton from "@/components/CTAButton";
 import { heroData } from "@/data/hero";
+
+const step = (i: number) => ({ "--i": i }) as CSSProperties;
 
 export default function Hero() {
   return (
     <section
       id="inicio"
-      className="relative flex min-h-screen items-center overflow-hidden"
+      className="relative flex min-h-[100svh] items-end overflow-hidden md:items-center"
     >
-      {/* Imagen de fondo */}
-      <div
-        className="absolute inset-0 bg-cover bg-center"
-        style={{
-          backgroundImage: "url('/images/hero.jpg')",
-        }}
+      <Image
+        src={heroData.image.src}
+        alt={heroData.image.alt}
+        fill
+        priority
+        sizes="100vw"
+        className="object-cover object-[70%_30%]"
       />
 
-      {/* Overlay */}
-      <div className="absolute inset-0 bg-black/70" />
+      {/* Legibilidad: oscurece desde la izquierda (desktop) y desde abajo (móvil). */}
+      <div className="absolute inset-0 bg-gradient-to-t from-brand-black via-brand-black/80 to-brand-black/45 md:bg-gradient-to-r md:from-brand-black md:via-brand-black/85 md:to-brand-black/30 lg:to-transparent" />
 
-      {/* Degradado */}
-      <div className="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-transparent" />
-
-      <Container className="relative z-10 py-32">
-        <div className="max-w-3xl">
-
-          <span className="inline-flex rounded-full border border-yellow-500/30 bg-yellow-500/10 px-4 py-2 text-sm font-semibold uppercase tracking-widest text-yellow-400">
-            {heroData.badge}
-          </span>
-
-          <h1 className="mt-8 text-5xl font-black leading-tight text-white md:text-7xl">
+      <Container className="relative z-10 pb-20 pt-32 md:py-32">
+        <div className="max-w-2xl">
+          <h1
+            className="hero-rise text-6xl font-bold uppercase leading-[0.95] tracking-tight text-white md:text-8xl"
+            style={step(0)}
+          >
             {heroData.title}
           </h1>
 
-          <p className="mt-4 text-2xl font-semibold text-yellow-400">
+          <p
+            className="hero-rise mt-4 text-xl font-semibold text-brand-yellow md:text-2xl"
+            style={step(1)}
+          >
             {heroData.subtitle}
           </p>
 
-          <p className="mt-8 max-w-2xl text-lg leading-8 text-gray-300">
+          <p
+            className="hero-rise mt-6 max-w-xl text-lg leading-8 text-gray-200"
+            style={step(2)}
+          >
             {heroData.description}
           </p>
 
-          <div className="mt-10 flex flex-wrap gap-4">
+          <div
+            className="hero-rise mt-10 flex flex-wrap items-center gap-x-8 gap-y-4"
+            style={step(3)}
+          >
             <CTAButton href={heroData.primaryButton.href}>
               {heroData.primaryButton.text}
             </CTAButton>
 
-            <CTAButton
+            <a
               href={heroData.secondaryButton.href}
-              variant="outline"
+              className="font-semibold text-white underline decoration-white/40 underline-offset-4 transition-[text-decoration-color] duration-150 hover:decoration-brand-yellow"
             >
               {heroData.secondaryButton.text}
-            </CTAButton>
+            </a>
           </div>
 
-          <div className="mt-16 grid grid-cols-1 gap-6 sm:grid-cols-3">
-            {heroData.stats.map((stat) => (
-              <div
-                key={stat.label}
-                className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-md"
-              >
-                <p className="text-4xl font-bold text-yellow-400">
-                  {stat.value}
-                </p>
-
-                <p className="mt-2 text-sm uppercase tracking-wide text-gray-300">
-                  {stat.label}
-                </p>
-              </div>
-            ))}
-          </div>
-
+          <p
+            className="hero-rise mt-10 text-sm text-gray-300"
+            style={step(4)}
+          >
+            {heroData.facts}
+          </p>
         </div>
       </Container>
     </section>

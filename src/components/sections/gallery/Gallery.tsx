@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { Search } from "lucide-react";
 
 import Container from "@/components/Container";
 import SectionTitle from "@/components/SectionTitle";
@@ -19,18 +18,15 @@ export default function Gallery() {
           {galleryImages.map((image) => (
             <div
               key={image.id}
-              className="group relative h-72 overflow-hidden rounded-3xl"
+              className="relative h-72 overflow-hidden rounded-3xl"
             >
               <Image
                 src={image.src}
                 alt={image.alt}
                 fill
-                className="object-cover transition-transform duration-700 group-hover:scale-110"
+                sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                className="object-cover"
               />
-
-              <div className="absolute inset-0 flex items-center justify-center bg-black/0 transition-all duration-500 group-hover:bg-black/50">
-                <Search className="h-10 w-10 scale-0 text-white transition-transform duration-300 group-hover:scale-100" />
-              </div>
             </div>
           ))}
         </div>

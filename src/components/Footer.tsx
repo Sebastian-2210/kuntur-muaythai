@@ -19,7 +19,7 @@ export default function Footer() {
       <Container className="py-16">
         <div className="grid gap-12 lg:grid-cols-3">
           <div>
-            <h2 className="text-3xl font-black text-yellow-400">
+            <h2 className="text-3xl font-bold text-brand-yellow">
               KUNTUR
             </h2>
 
@@ -40,7 +40,7 @@ export default function Footer() {
                 <Link
                   key={item.label}
                   href={item.href}
-                  className="block text-gray-400 transition hover:text-yellow-400"
+                  className="block text-gray-400 transition hover:text-brand-yellow"
                 >
                   {item.label}
                 </Link>
@@ -72,7 +72,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 border-t border-white/10 pt-8 text-center text-sm text-gray-500">
+        <div className="mt-14 border-t border-white/10 pt-8 text-center text-sm text-gray-400">
           © 2026 Liga de Muaythai de Cundinamarca. Todos los derechos reservados.
         </div>
       </Container>
