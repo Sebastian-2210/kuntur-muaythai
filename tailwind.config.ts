@@ -48,11 +48,21 @@ const config: Config = {
     },
     extend: {
       colors: {
+        // Bandera de Cundinamarca (celeste, amarillo, rojo) + paisaje andino
+        // sobre neutros oscuros. Contrastes verificados contra brand.black:
+        // yellow 12.6:1 · blue 6.9:1 · bone 16.8:1 (WCAG AA en texto normal).
+        // El rojo carmesí es para acentos y fondos con texto blanco (5.9:1),
+        // no para texto pequeño sobre fondo oscuro.
         brand: {
-          blue: "#00A3E0",
-          yellow: "#FFC72C",
-          red: "#D32F2F",
-          black: "#0D0D0D",
+          blue: "#00A3E0", // azul celeste de la bandera
+          navy: "#0A2540", // azul andino profundo (fondos de sección)
+          yellow: "#FFC72C", // amarillo/oro de la bandera: CTAs y acentos
+          ochre: "#B8862B", // oro muisca envejecido: detalles gráficos
+          red: "#C8102E", // rojo carmesí: acentos de impacto
+          black: "#0D0D0D", // carbón: fondo base
+          graphite: "#14171C", // grafito: secciones alternas
+          slate: "#1C2029", // tarjetas, campos de formulario
+          bone: "#F4EFE6", // blanco hueso
           white: "#FFFFFF",
         },
       },

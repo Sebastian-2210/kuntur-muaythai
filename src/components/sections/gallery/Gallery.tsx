@@ -43,7 +43,7 @@ export default function Gallery() {
   const image = current === null ? null : galleryImages[current];
 
   return (
-    <section id="galeria" className="bg-zinc-950 py-24 md:py-32">
+    <section id="galeria" className="bg-brand-graphite py-24 md:py-32">
       <Container>
         <Reveal>
           <SectionTitle

@@ -9,8 +9,8 @@ export const heroData = {
   facts: "3 clubes afiliados · Reconocimiento oficial desde 2024",
 
   image: {
-    src: "/images/gallery/gallery-2.jpg",
-    alt: "Deportistas de la Liga de Muaythai de Cundinamarca celebrando en una competencia",
+    src: "/images/sections/combate-ring.jpg",
+    alt: "El árbitro levanta la mano del deportista ganador al final de un combate en el ring",
   },
 
   primaryButton: {

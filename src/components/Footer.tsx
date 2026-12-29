@@ -1,13 +1,16 @@
 import { Mail, MapPin, Phone } from "lucide-react";
 
 import Container from "@/components/Container";
+import { AndesRidge, MuiscaBand } from "@/components/decor/Decor";
 import { contactData } from "@/data/contact";
 import { navigation } from "@/data/navigation";
 
 export default function Footer() {
   return (
-    <footer className="border-t-2 border-brand-blue bg-zinc-950">
-      <Container className="py-16">
+    <footer className="relative overflow-hidden bg-brand-graphite">
+      <MuiscaBand />
+      <AndesRidge className="h-28 text-brand-black opacity-60" />
+      <Container className="relative py-16">
         <div className="grid gap-12 lg:grid-cols-3">
           <div>
             <p className="font-display text-3xl font-bold uppercase text-white">

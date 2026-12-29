@@ -11,7 +11,7 @@ const fields = [
 ] as const;
 
 const inputClass =
-  "w-full rounded-xl border border-white/15 bg-zinc-900 px-5 py-4 text-white " +
+  "w-full rounded-xl border border-white/15 bg-brand-slate px-5 py-4 text-white " +
   "placeholder:text-gray-500 transition-[border-color] duration-150 ease-out " +
   "focus:border-brand-yellow focus:outline-none";
 

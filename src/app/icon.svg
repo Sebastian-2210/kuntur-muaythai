@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Bandera de Cundinamarca: tres franjas horizontales iguales,
+       azul celeste, amarillo y rojo (sin escudo: no se distingue a 16 px). -->
+  <defs>
+    <clipPath id="tile">
+      <rect width="32" height="32" rx="6" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="32" height="10.67" fill="#00A3E0" />
+    <rect y="10.67" width="32" height="10.67" fill="#FFC72C" />
+    <rect y="21.33" width="32" height="10.67" fill="#C8102E" />
+  </g>
+</svg>

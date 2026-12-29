@@ -21,7 +21,7 @@ function eventLink(event: (typeof events)[number]) {
 
 export default function Events() {
   return (
-    <section id="eventos" className="bg-brand-black py-24 md:py-32">
+    <section id="eventos" className="bg-brand-navy py-24 md:py-32">
       <Container className="grid gap-16 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16 xl:grid-cols-[minmax(0,1fr)_24rem]">
         <div>
         <Reveal>
@@ -87,9 +87,9 @@ export default function Events() {
         <Reveal index={1} className="hidden lg:block">
           <figure className="sticky top-28 overflow-hidden rounded-3xl">
             <Image
-              src="/images/sections/combate-ring.jpg"
-              alt="Árbitro levanta la mano del deportista ganador al final de un combate"
-              width={720}
+              src="/images/gallery/nacional-2025-podio-a.jpg"
+              alt="Podio del Campeonato Nacional de Muay Thai 2025 con deportista de la Liga"
+              width={960}
               height={1280}
               sizes="24rem"
               className="h-auto w-full"

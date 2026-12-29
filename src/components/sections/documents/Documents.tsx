@@ -8,7 +8,7 @@ import { documents } from "@/data/documents";
 
 export default function Documents() {
   return (
-    <section id="documentacion" className="bg-zinc-950 py-24 md:py-32">
+    <section id="documentacion" className="bg-brand-graphite py-24 md:py-32">
       <Container>
         <div className="grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[2fr_3fr] lg:gap-20">
           <Reveal>

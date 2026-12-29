@@ -26,7 +26,7 @@ export default function Clubs() {
         <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {clubs.map((club, i) => (
             <Reveal key={club.id} index={i} className="h-full">
-              <article className="flex h-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-zinc-900 transition-[transform,border-color] duration-200 ease-out hover:border-brand-yellow/50 motion-safe:hover:-translate-y-1">
+              <article className="flex h-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-brand-slate transition-[transform,border-color] duration-200 ease-out hover:border-brand-yellow/50 motion-safe:hover:-translate-y-1">
                 {club.image ? (
                   <div className="relative aspect-[16/10]">
                     <Image

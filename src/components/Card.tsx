@@ -10,7 +10,7 @@ export default function Card({ children, className }: CardProps) {
   return (
     <div
       className={clsx(
-        "group rounded-2xl border border-white/10 bg-zinc-900/70 p-6 backdrop-blur-sm transition-[transform,border-color] duration-200 ease-out",
+        "group rounded-2xl border border-white/10 bg-brand-slate/70 p-6 backdrop-blur-sm transition-[transform,border-color] duration-200 ease-out",
         "hover:border-brand-yellow/40 motion-safe:hover:-translate-y-0.5",
         className
       )}

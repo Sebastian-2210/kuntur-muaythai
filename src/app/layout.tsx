@@ -62,9 +62,8 @@ export const metadata: Metadata = {
     },
   },
 
-  icons: {
-    icon: "/favicon.ico",
-  },
+  // Íconos: los genera Next.js desde src/app/ (icon.svg, apple-icon.png y
+  // favicon.ico de respaldo). No declararlos aquí para no duplicar <link>.
 };
 
 export const viewport: Viewport = {
@@ -94,7 +93,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-screen bg-black font-sans text-white antialiased">
+      <body className="min-h-screen bg-brand-black font-sans text-white antialiased">
         {children}
 
         {/* Componentes globales */}

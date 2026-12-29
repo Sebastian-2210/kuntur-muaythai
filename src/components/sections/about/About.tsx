@@ -3,11 +3,12 @@ import { Check } from "lucide-react";
 
 import Container from "@/components/Container";
 import Reveal from "@/components/motion/Reveal";
+import { FlagMark } from "@/components/decor/Decor";
 import { aboutData } from "@/data/about";
 
 export default function About() {
   return (
-    <section id="nosotros" className="bg-zinc-950 py-24 md:py-32">
+    <section id="nosotros" className="bg-brand-graphite py-24 md:py-32">
       <Container>
         <Reveal className="grid items-center gap-12 lg:grid-cols-[5fr_6fr] lg:gap-20">
           <div className="relative aspect-[4/5] overflow-hidden rounded-3xl">
@@ -21,6 +22,7 @@ export default function About() {
           </div>
 
           <div>
+            <FlagMark className="mb-5" />
             <h2 className="text-balance text-3xl font-bold uppercase leading-none tracking-tight text-white xs:text-4xl md:text-6xl lg:text-5xl xl:text-6xl">
               Construyendo el futuro del Muaythai
             </h2>
