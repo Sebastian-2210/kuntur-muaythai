@@ -57,6 +57,49 @@
   animation-delay: calc(var(--i, 0) * 80ms);
 }
 
+/* Aparición al hacer scroll (componente Reveal). Solo con JS activo, para que
+   el contenido nunca quede oculto si el script no carga. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 500ms var(--ease-out),
+    transform 500ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 60ms);
+}
+
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Visor de la galería (<dialog> nativo): entra con fundido y escala 0.97. */
+.lightbox {
+  opacity: 0;
+  transform: scale(0.97);
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 200ms var(--ease-out),
+    overlay 200ms allow-discrete,
+    display 200ms allow-discrete;
+}
+
+.lightbox[open] {
+  opacity: 1;
+  transform: none;
+}
+
+@starting-style {
+  .lightbox[open] {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+.lightbox::backdrop {
+  background: rgb(13 13 13 / 0.92);
+}
+
 /* Reduced motion: menos movimiento, no cero. Se conservan los fundidos de
    opacidad y se eliminan desplazamientos y escalados. */
 @media (prefers-reduced-motion: reduce) {
@@ -66,5 +109,16 @@
 
   .hero-rise {
     animation-name: fade;
+  }
+
+  .js [data-reveal],
+  .lightbox {
+    transform: none;
+  }
+
+  @starting-style {
+    .lightbox[open] {
+      transform: none;
+    }
   }
 }

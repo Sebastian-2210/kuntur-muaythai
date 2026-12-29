@@ -10,29 +10,23 @@ interface SectionTitleProps {
 export default function SectionTitle({
   title,
   subtitle,
-  align = "center",
+  align = "left",
   className,
 }: SectionTitleProps) {
   return (
     <div
       className={clsx(
-        "mb-12",
-        align === "center" ? "text-center" : "text-left",
+        "max-w-3xl",
+        align === "center" && "mx-auto text-center",
         className
       )}
     >
-      <span className="mb-3 inline-block rounded-full bg-brand-yellow/10 px-4 py-1 text-sm font-semibold uppercase tracking-widest text-brand-yellow">
-        Kuntur Muaythai
-      </span>
-
-      <h2 className="text-3xl font-bold tracking-tight text-white md:text-4xl">
+      <h2 className="break-words hyphens-auto text-3xl font-bold uppercase leading-none tracking-tight text-white xs:text-4xl md:text-6xl">
         {title}
       </h2>
 
       {subtitle && (
-        <p className="mx-auto mt-4 max-w-3xl text-gray-300">
-          {subtitle}
-        </p>
+        <p className="mt-5 text-lg leading-8 text-gray-300">{subtitle}</p>
       )}
     </div>
   );

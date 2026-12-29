@@ -17,13 +17,13 @@ export default function Navbar() {
         <div className="flex h-20 items-center justify-between">
           <Link
             href="/"
-            className="font-display text-2xl font-bold uppercase tracking-wide text-white"
+            className="font-display text-xl font-bold uppercase tracking-wide text-white xs:text-2xl"
           >
             Kuntur
             <span className="ml-2 text-brand-yellow">Muaythai</span>
           </Link>
 
-          <nav aria-label="Principal" className="hidden gap-8 md:flex">
+          <nav aria-label="Principal" className="hidden gap-7 lg:flex">
             {navigation.map((item) => (
               <a
                 key={item.name}
@@ -41,7 +41,7 @@ export default function Navbar() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Cerrar menú" : "Abrir menú"}
-            className="-mr-2 p-2 text-white md:hidden"
+            className="-mr-2 p-2 text-white lg:hidden"
           >
             {open ? <X size={28} /> : <Menu size={28} />}
           </button>
@@ -54,7 +54,7 @@ export default function Navbar() {
         id="mobile-menu"
         aria-label="Principal"
         className={clsx(
-          "absolute inset-x-0 top-full border-b border-white/10 bg-brand-black/95 backdrop-blur-md md:hidden",
+          "absolute inset-x-0 top-full border-b border-white/10 bg-brand-black/95 backdrop-blur-md lg:hidden",
           "transition-[opacity,transform,visibility] duration-200 ease-out",
           open
             ? "visible opacity-100"

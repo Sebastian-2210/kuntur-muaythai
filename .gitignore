@@ -35,3 +35,7 @@ yarn-error.log*
 
 # Capturas del verificador de diseño taste-skill
 .taste-skill/
+
+# Material fuente: los PDFs contienen datos personales (cédulas); no se publican.
+/public/images/clubs/info clubes/
+/public/images/Banco imagenes/

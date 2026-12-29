@@ -2,12 +2,12 @@
 
 import { MessageCircle } from "lucide-react";
 
-export default function WhatsAppButton() {
-  const phone = "573000000000"; // Cambiar por el número oficial
+import { whatsappLink } from "@/lib/utils/whatsapp";
 
+export default function WhatsAppButton() {
   return (
     <a
-      href={`https://wa.me/${phone}`}
+      href={whatsappLink()}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Contactar por WhatsApp"

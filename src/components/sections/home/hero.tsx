@@ -28,7 +28,7 @@ export default function Hero() {
       <Container className="relative z-10 pb-20 pt-32 md:py-32">
         <div className="max-w-2xl">
           <h1
-            className="hero-rise text-6xl font-bold uppercase leading-[0.95] tracking-tight text-white md:text-8xl"
+            className="hero-rise text-5xl xs:text-6xl font-bold uppercase leading-[0.95] tracking-tight text-white md:text-8xl"
             style={step(0)}
           >
             {heroData.title}

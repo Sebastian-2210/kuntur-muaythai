@@ -1,62 +1,101 @@
-import { CalendarDays, Clock3, MapPin } from "lucide-react";
+import Image from "next/image";
+import { ArrowUpRight, Clock3, MapPin } from "lucide-react";
 
 import Container from "@/components/Container";
 import SectionTitle from "@/components/SectionTitle";
-import CTAButton from "@/components/CTAButton";
+import Reveal from "@/components/motion/Reveal";
 import { events } from "@/data/events";
+import { whatsappLink } from "@/lib/utils/whatsapp";
+
+/** "15 Agosto 2026" → { day: "15", month: "Agosto", year: "2026" } */
+function splitDate(date: string) {
+  const [day = date, month = "", year = ""] = date.split(" ");
+  return { day, month, year };
+}
+
+function eventLink(event: (typeof events)[number]) {
+  return event.link && event.link !== "#"
+    ? event.link
+    : whatsappLink(`Hola, quiero información sobre el evento "${event.title}" (${event.date}).`);
+}
 
 export default function Events() {
   return (
-    <section
-      id="eventos"
-      className="bg-black py-24"
-    >
-      <Container>
-        <SectionTitle
-          title="Próximos Eventos"
-          subtitle="Mantente informado sobre competencias, seminarios y actividades oficiales de la Liga."
-        />
+    <section id="eventos" className="bg-brand-black py-24 md:py-32">
+      <Container className="grid gap-16 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16 xl:grid-cols-[minmax(0,1fr)_24rem]">
+        <div>
+        <Reveal>
+          <SectionTitle
+            title="Próximos eventos"
+            subtitle="Competencias, seminarios y actividades oficiales de la Liga."
+          />
+        </Reveal>
 
-        <div className="mt-16 grid gap-8 lg:grid-cols-3">
-          {events.map((event) => (
-            <article
-              key={event.id}
-              className="rounded-3xl border border-white/10 bg-zinc-900 p-8 transition-[transform,border-color] duration-200 ease-out hover:border-brand-yellow/40 motion-safe:hover:-translate-y-0.5"
-            >
-              <div className="flex items-center gap-3 text-brand-yellow">
-                <CalendarDays size={22} />
-                <span className="font-semibold">{event.date}</span>
-              </div>
+        {/* Agenda: la fecha manda, como en un cartel de eventos. */}
+        <ol className="mt-16 border-t border-white/10">
+          {events.map((event, i) => {
+            const { day, month, year } = splitDate(event.date);
 
-              <h3 className="mt-6 text-2xl font-bold text-white">
-                {event.title}
-              </h3>
-
-              <p className="mt-5 text-gray-300">
-                {event.description}
-              </p>
-
-              <div className="mt-8 space-y-3 text-gray-400">
-                <div className="flex items-center gap-3">
-                  <MapPin size={18} />
-                  {event.city}
-                </div>
-
-                <div className="flex items-center gap-3">
-                  <Clock3 size={18} />
-                  {event.time}
-                </div>
-              </div>
-
-              <CTAButton
-                href={event.link}
-                className="mt-8 w-full"
+            return (
+              <li key={event.id} className="border-b border-white/10">
+              <Reveal
+                index={i}
+                className="grid gap-6 py-10 md:grid-cols-[9rem_1fr_auto] md:items-center md:gap-8"
               >
-                Más información
-              </CTAButton>
-            </article>
-          ))}
+                <time className="flex items-baseline gap-3 font-display uppercase md:flex-col md:gap-0">
+                  <span className="text-6xl font-bold leading-none text-brand-yellow md:text-7xl">
+                    {day}
+                  </span>
+                  <span className="text-xl font-semibold text-white">
+                    {month} <span className="text-gray-400">{year}</span>
+                  </span>
+                </time>
+
+                <div>
+                  <h3 className="text-3xl font-bold uppercase text-white">
+                    {event.title}
+                  </h3>
+                  <p className="mt-2 text-gray-300">{event.description}</p>
+                  <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-gray-400">
+                    <span className="flex items-center gap-2">
+                      <MapPin size={18} aria-hidden />
+                      {event.city}
+                    </span>
+                    <span className="flex items-center gap-2">
+                      <Clock3 size={18} aria-hidden />
+                      {event.time}
+                    </span>
+                  </p>
+                </div>
+
+                <a
+                  href={eventLink(event)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 self-start font-semibold text-brand-yellow underline decoration-brand-yellow/40 underline-offset-4 transition-[text-decoration-color] duration-150 hover:decoration-brand-yellow md:self-center"
+                >
+                  Más información
+                  <ArrowUpRight size={18} aria-hidden />
+                </a>
+              </Reveal>
+              </li>
+            );
+          })}
+        </ol>
         </div>
+
+        <Reveal index={1} className="hidden lg:block">
+          <figure className="sticky top-28 overflow-hidden rounded-3xl">
+            <Image
+              src="/images/sections/combate-ring.jpg"
+              alt="Árbitro levanta la mano del deportista ganador al final de un combate"
+              width={720}
+              height={1280}
+              sizes="24rem"
+              className="h-auto w-full"
+            />
+          </figure>
+        </Reveal>
       </Container>
     </section>
   );

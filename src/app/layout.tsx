@@ -85,6 +85,15 @@ export default function RootLayout({
       className={`${fontSans.variable} ${fontDisplay.variable}`}
       suppressHydrationWarning
     >
+      <head>
+        {/* Marca que hay JS antes de pintar: activa las animaciones de
+            aparición sin ocultar contenido cuando JS no está disponible. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "document.documentElement.classList.add('js')",
+          }}
+        />
+      </head>
       <body className="min-h-screen bg-black font-sans text-white antialiased">
         {children}
 
